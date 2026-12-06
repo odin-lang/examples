@@ -186,17 +186,17 @@ step_soa :: proc (data: #soa[]Object_Split, dt: f32) {
 	data := data
 
 	do_add :: #force_inline proc (base: #soa[]Object_Split, first: int, dt: f32, mask: #simd[WIDTH]u32 = max(u32)) {
-		px := intrinsics.unaligned_load(cast(^#simd[WIDTH]f32)base.px[first:])
-		px += intrinsics.unaligned_load(cast(^#simd[WIDTH]f32)base.vx[first:]) * dt
-		intrinsics.unaligned_store(cast(^#simd[WIDTH]f32)base.px[first:], px)
+		px := intrinsics.unaligned_load(cast(^#simd[WIDTH]f32)raw_data(base.px[first:]))
+		px += intrinsics.unaligned_load(cast(^#simd[WIDTH]f32)raw_data(base.vx[first:])) * dt
+		intrinsics.unaligned_store(cast(^#simd[WIDTH]f32)raw_data(base.px[first:]), px)
 
-		py := intrinsics.unaligned_load(cast(^#simd[WIDTH]f32)base.py[first:])
-		py += intrinsics.unaligned_load(cast(^#simd[WIDTH]f32)base.vy[first:]) * dt
-		intrinsics.unaligned_store(cast(^#simd[WIDTH]f32)base.py[first:], py)
+		py := intrinsics.unaligned_load(cast(^#simd[WIDTH]f32)raw_data(base.py[first:]))
+		py += intrinsics.unaligned_load(cast(^#simd[WIDTH]f32)raw_data(base.vy[first:])) * dt
+		intrinsics.unaligned_store(cast(^#simd[WIDTH]f32)raw_data(base.py[first:]), py)
 
-		pz := intrinsics.unaligned_load(cast(^#simd[WIDTH]f32)base.pz[first:])
-		pz += intrinsics.unaligned_load(cast(^#simd[WIDTH]f32)base.vz[first:]) * dt
-		intrinsics.unaligned_store(cast(^#simd[WIDTH]f32)base.pz[first:], pz)
+		pz := intrinsics.unaligned_load(cast(^#simd[WIDTH]f32)raw_data(base.pz[first:]))
+		pz += intrinsics.unaligned_load(cast(^#simd[WIDTH]f32)raw_data(base.vz[first:])) * dt
+		intrinsics.unaligned_store(cast(^#simd[WIDTH]f32)raw_data(base.pz[first:]), pz)
 	}
 
 	i: int
