@@ -12,14 +12,14 @@ env:
 
 jobs:
   checks:
-    runs-on: macos-14
+    runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
 
       - name: Set up Dependencies
         run: |
-          brew install llvm@18
-          echo "/opt/homebrew/opt/llvm@18/bin" >> "$GITHUB_PATH"
+          brew install llvm@22 lld
+          echo "/opt/homebrew/opt/llvm@22/bin" >> "$GITHUB_PATH"
 
       - name: Set up Odin
         run: |
