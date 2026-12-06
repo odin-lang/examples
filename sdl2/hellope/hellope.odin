@@ -164,7 +164,7 @@ when USE_SDL2_IMAGE {
 		pitch := i32(res_img.width) * i32(res_img.channels)
 
 		surface.surf = sdl2.CreateRGBSurfaceFrom(
-			raw_data(res_img.pixels.buf),
+			raw_data(res_img.pixels),
 			i32(res_img.width), i32(res_img.height), depth, pitch,
 			rmask, gmask, bmask, amask,
 		)
