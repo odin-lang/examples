@@ -262,7 +262,7 @@ main :: proc() {
 			BlendOpAlpha = .ADD,
 
 			LogicOp = .NOOP,
-			RenderTargetWriteMask = u8(d3d12.COLOR_WRITE_ENABLE_ALL),
+			RenderTargetWriteMask = u8(transmute(u32)d3d12.COLOR_WRITE_ENABLE_ALL),
 		}
 
 		pipeline_state_desc := d3d12.GRAPHICS_PIPELINE_STATE_DESC {
