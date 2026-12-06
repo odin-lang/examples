@@ -1,6 +1,5 @@
 package simd_example
 
-import "base:intrinsics"
 import "core:fmt"
 import "core:math/rand"
 import "core:simd"
@@ -35,10 +34,10 @@ update_points_scalar :: proc (points: #soa[]Point, bounds: [2][2]f32, dt: f32) {
 // This implementation uses SIMD logic.
 update_points_simd :: proc (points: #soa[]Point, bounds: [2][2]f32, dt: f32) {
 	process_chunk :: proc (points: #soa[]Point, mask: #simd[WIDTH]u32, bounds: [2][2]f32, dt: f32) {
-		px_ptr := cast(^#simd[WIDTH]f32)points.pos_x
-		py_ptr := cast(^#simd[WIDTH]f32)points.pos_y
-		vx_ptr := cast(^#simd[WIDTH]f32)points.vel_x
-		vy_ptr := cast(^#simd[WIDTH]f32)points.vel_y
+		px_ptr := cast(^#simd[WIDTH]f32)raw_data(points.pos_x)
+		py_ptr := cast(^#simd[WIDTH]f32)raw_data(points.pos_y)
+		vx_ptr := cast(^#simd[WIDTH]f32)raw_data(points.vel_x)
+		vy_ptr := cast(^#simd[WIDTH]f32)raw_data(points.vel_y)
 
 		// Read the vectors of positions and velocities, as specified by the mask. Any values that
 		// are masked out are just populated with 0 (from the second parameter).
