@@ -21,11 +21,16 @@ import "core:strings"
 import "vendor:sdl2"
 import sdl_img "vendor:sdl2/image"
 
-_ :: sdl_img // Silence -vet if it goes unused because of the USE_SDL2_IMAGE choice
-_ :: strings // Silence -vet if it goes unused because of the USE_SDL2_IMAGE choice
-
 
 USE_SDL2_IMAGE :: #config(USE_SDL2_IMAGE, false)
+
+// Silence -vet if it goes unused because of the USE_SDL2_IMAGE choice
+when USE_SDL2_IMAGE {
+	_ :: png
+} else {
+	_ :: sdl_img
+	_ :: strings
+}
 
 WINDOW_TITLE  :: "Hellope World!"
 WINDOW_X      := i32(400)

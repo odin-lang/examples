@@ -131,6 +131,7 @@ jobs:
 
           odin check sdl2/chase_in_space $FLAGS
           odin check sdl2/hellope $FLAGS
+          odin check sdl2/hellope -define:USE_SDL2_IMAGE=true $FLAGS
           odin check sdl2/microui $FLAGS
 
           odin check sdl3/microui $FLAGS
