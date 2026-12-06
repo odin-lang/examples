@@ -1,15 +1,16 @@
 package main
 
-import "base:runtime"
 import "core:fmt"
 import "core:os"
+import "core:strings"
+
 import ma "vendor:miniaudio"
 
 DELAY_IN_SECONDS :: 0.2
 DECAY :: 0.25
 
 main :: proc() {
-	args := runtime.args__
+	args := os.args
 	if len(args) < 2 {
 		fmt.eprintfln("No input file.")
 		os.exit(-1)
@@ -39,7 +40,7 @@ main :: proc() {
 	}
 
 	sound: ma.sound
-	result = ma.sound_init_from_file(&engine, args[1], {}, nil, nil, &sound)
+	result = ma.sound_init_from_file(&engine, strings.clone_to_cstring(args[1], context.temp_allocator), {}, nil, nil, &sound)
 	if result != .SUCCESS {
 		fmt.eprintfln("Failed to initialize sound \"%s\".", args[1])
 		os.exit(-5)
