@@ -4,6 +4,7 @@ import "base:runtime"
 
 import "core:fmt"
 import "core:os"
+import "core:strings"
 
 import ma "vendor:miniaudio"
 
@@ -17,14 +18,14 @@ data_callback :: proc "c" (device: ^ma.device, output: rawptr, input: rawptr, fr
 }
 
 main :: proc() {
-	args := runtime.args__
+	args := os.args
 	if len(args) < 2 {
 		fmt.eprintfln("No input file.")
 		os.exit(-1)
 	}
 
 	decoder: ma.decoder
-	result := ma.decoder_init_file(args[1], nil, &decoder)
+	result := ma.decoder_init_file(strings.clone_to_cstring(args[1], context.temp_allocator), nil, &decoder)
 	if result != .SUCCESS {
 		fmt.eprintfln("Could not load file: %s", args[1])
 		os.exit(-2)
