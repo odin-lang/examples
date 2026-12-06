@@ -157,7 +157,7 @@ render :: proc "contextless" (ctx: ^mu.Context) {
 
 		rl.DrawTextureRec(
 			texture  = state.atlas_texture.texture,
-			source   = {f32(src.x), f32(src.y), f32(src.w), f32(src.h)},
+			rec      = {f32(src.x), f32(src.y), f32(src.w), f32(src.h)},
 			position = {dst.x, dst.y},
 			tint     = color,
 		)
@@ -204,7 +204,7 @@ render :: proc "contextless" (ctx: ^mu.Context) {
 	rl.ClearBackground(rl.RAYWHITE)
 	rl.DrawTextureRec(
 		texture  = state.screen_texture.texture,
-		source   = {0, 0, f32(state.screen_width), -f32(state.screen_height)},
+		rec      = {0, 0, f32(state.screen_width), -f32(state.screen_height)},
 		position = {0, 0},
 		tint     = rl.WHITE,
 	)

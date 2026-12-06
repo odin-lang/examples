@@ -1551,7 +1551,7 @@ saveScreenshot :: proc(w, h: int, premult: bool, name: cstring) {
 		setAlpha(image, w, h, w * 4, 255)
 	}
 	flipHorizontal(image, w, h, w * 4)
-	stbi.write_png(name, i32(w), i32(h), 4, raw_data(image), i32(w) * 4)
+	stbi.write_png(name, i32(w), i32(h), 4, raw_data(image), auto_cast (i32(w) * 4))
 }
 
 GRAPH_HISTORY_COUNT :: 100
