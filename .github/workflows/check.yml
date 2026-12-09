@@ -185,3 +185,7 @@ jobs:
           odin check miniaudio/ports/engine_effects.odin -target:windows_amd64 -file $FLAGS
 
           odin check text_edit $FLAGS
+
+          odin check vfs/info_vfs $FLAGS
+          odin check vfs/mem_vfs $FLAGS
+          odin check vfs/overlay_vfs $FLAGS
