@@ -1,11 +1,10 @@
 #+build linux, freebsd, openbsd
-package main
+package x11_sample
 
 import "core:fmt"
 import "core:strings"
 /*
-	Example provided by DataResearch aka. CodingChris as public domain.
-	The example shows using the stb truetype librart to create an glyph-atlas texture to use with Xrender
+	The example shows using the stb truetype library to create an glyph-atlas texture to use with Xrender
 	to render strings.
 
 	The example is meant to show Xlib and Xrender capabilities for the vendor:x11 packages.
@@ -91,10 +90,19 @@ render :: proc(glyphset: xrender.GlyphSet) {
 	draw_text("abcdefghijklmnopqrstuvwxyz", glyphset, {40, 140}, {255, 255, 255, 255})
 	draw_text("0123456789", glyphset, {40, 180}, {255, 255, 255, 255})
 	draw_text(`@?!.,;:()[]{}<>=-*/\"#$%&'|^~_`, glyphset, {40, 220}, {255, 255, 255, 255})
-	draw_text(`ASCII Emojis:  :*  ^-^"  :3  <3  :O  :D  :(  :)  >:(`, glyphset, {40, 260}, {255, 125, 125, 255})
+	draw_text(
+		`ASCII Emojis:  :*  ^-^"  :3  <3  :O  :D  :(  :)  >:(`,
+		glyphset,
+		{40, 260},
+		{255, 125, 125, 255},
+	)
 
 	// Render something more complex.
-	mouse_cursor_position_text := fmt.tprintf("Mouse Cursor Position: (%5v, %5v)", mouse_position.x, mouse_position.y)
+	mouse_cursor_position_text := fmt.tprintf(
+		"Mouse Cursor Position: (%5v, %5v)",
+		mouse_position.x,
+		mouse_position.y,
+	)
 	draw_text(mouse_cursor_position_text, glyphset, {40, 300}, {125, 125, 255, 255})
 
 	_ = xlib.Flush(display)
@@ -165,9 +173,15 @@ initialize_x11 :: proc() {
 uninitialize_x11 :: proc() {
 	xrender.RenderFreePicture(display, target)
 
-	if gc != nil do xlib.FreeGC(display, gc)
+	if gc != nil {
+		xlib.FreeGC(display, gc)
+	}
+
 	xlib.DestroyWindow(display, window)
-	if display != nil do xlib.CloseDisplay(display)
+
+	if display != nil {
+		xlib.CloseDisplay(display)
+	}
 }
 
 // initialized by initialize_x11 in the provided order
@@ -214,12 +228,18 @@ main :: proc() {
 		#partial switch (event.type) {
 		case .ClientMessage:
 			// Handle pressing the closing button
-			if xlib.Atom(event.xclient.data.l[0]) == delete_window_atom do running = false
+			if xlib.Atom(event.xclient.data.l[0]) == delete_window_atom {
+				running = false
+			}
 		case .Expose:
-			if event.xexpose.count == 0 do render(glyphset)
+			if event.xexpose.count == 0 {
+				render(glyphset)
+			}
 		case .KeyPress:
 			// Translate key to symbolic keycode and check for escape.
-			if xlib.LookupKeysym(&event.xkey, 0) == xlib.KeySym.XK_Escape do running = false
+			if xlib.LookupKeysym(&event.xkey, 0) == xlib.KeySym.XK_Escape {
+				running = false
+			}
 		case .MotionNotify:
 			// Mouse movement
 			mouse_position.x = auto_cast event.xmotion.x

@@ -1,5 +1,5 @@
 #+build linux, freebsd, openbsd
-package main
+package x11_sample
 
 import "base:intrinsics"
 
@@ -170,7 +170,9 @@ stbtt_build_glyphset :: proc(
 		// After adding all the data, we advance the cursor for the atlas,
 		// and update the row-height to keep track of the highest glyph.
 		atlas_cursor.x += GLYPH_PADDING + stride
-		if height > row_height do row_height = height
+		if height > row_height {
+			row_height = height
+		}
 
 		// the glyph graphics need to be aligned to 4 byte bounds in a row
 		// we also call this the 'stride'
