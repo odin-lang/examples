@@ -158,8 +158,7 @@ main :: proc() {
 	{
 		rtv_descriptor_size: u32 = device->GetDescriptorHandleIncrementSize(.RTV)
 
-		rtv_descriptor_handle: d3d12.CPU_DESCRIPTOR_HANDLE
-		rtv_descriptor_heap->GetCPUDescriptorHandleForHeapStart(&rtv_descriptor_handle)
+		rtv_descriptor_handle := rtv_descriptor_heap->GetCPUDescriptorHandleForHeapStart()
 
 		for i :u32= 0; i < NUM_RENDERTARGETS; i += 1 {
 			hr = swapchain->GetBuffer(i, d3d12.IResource_UUID, (^rawptr)(&targets[i]))
@@ -440,8 +439,7 @@ main :: proc() {
 
 						cmdlist->ResourceBarrier(1, &to_render_target_barrier)
 
-						rtv_handle: d3d12.CPU_DESCRIPTOR_HANDLE
-						rtv_descriptor_heap->GetCPUDescriptorHandleForHeapStart(&rtv_handle)
+						rtv_handle := rtv_descriptor_heap->GetCPUDescriptorHandleForHeapStart()
 
 						if (frame_index > 0) {
 							s := device->GetDescriptorHandleIncrementSize(.RTV)
