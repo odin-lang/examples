@@ -184,4 +184,7 @@ jobs:
           odin check miniaudio/ports/simple_playback.odin -target:windows_amd64 -file $FLAGS
           odin check miniaudio/ports/engine_effects.odin -target:windows_amd64 -file $FLAGS
 
+          odin check posix/unix_socket_echo_server/client $FLAGS
+          odin check posix/unix_socket_echo_server/server $FLAGS
+
           odin check text_edit $FLAGS
