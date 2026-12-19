@@ -186,6 +186,8 @@ jobs:
 
           odin check text_edit $FLAGS
 
+          odin check x11 $FLAGS
+
           odin check vfs/info_vfs $FLAGS
           odin check vfs/mem_vfs $FLAGS
           odin check vfs/overlay_vfs $FLAGS
