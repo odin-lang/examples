@@ -52,7 +52,7 @@ main :: proc() {
 	state.atlas_texture = SDL.CreateTexture(state.renderer, .RGBA32, .TARGET, mu.DEFAULT_ATLAS_WIDTH, mu.DEFAULT_ATLAS_HEIGHT)
 	assert(state.atlas_texture != nil)
 	if !SDL.SetTextureBlendMode(state.atlas_texture, {.BLEND}) {
-		fmt.eprintln("SDL.SetTextureBlendMode: %s", SDL.GetError())
+		fmt.eprintfln("SDL.SetTextureBlendMode: %s", SDL.GetError())
 		return
 	}
 
@@ -63,7 +63,7 @@ main :: proc() {
 	}
 
 	if !SDL.UpdateTexture(state.atlas_texture, nil, raw_data(pixels), 4*mu.DEFAULT_ATLAS_WIDTH) {
-		fmt.eprintln("SDL.UpdateTexture: %s", SDL.GetError())
+		fmt.eprintfln("SDL.UpdateTexture: %s", SDL.GetError())
 		return
 	}
 
