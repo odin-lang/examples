@@ -33,7 +33,7 @@ main :: proc() {
 		}
 
 		buf: [1024]byte
-		log_len := stbsp.vsnprintf(raw_data(buf[:]), i32(len(buf)), message, args)
+		log_len := stbsp.vsnprintf(raw_data(buf[:]), len(buf), message, args)
 		context.logger.procedure(context.logger.data, level, string(buf[:log_len]), context.logger.options)
 	})
 
